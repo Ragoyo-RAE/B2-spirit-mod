@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "id": "b2bomber", "version": "1.0.0", "name": "B-2 Spirit", "environment": "*",
+  "entrypoints": { "main": ["com.b2.B2Mod"], "client": ["com.b2.B2Client"] },
+  "depends": { "minecraft": "1.21.1", "fabricloader": ">=0.16.0", "fabric-api": "*" } }
