@@ -1,1 +1,23 @@
-
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Sort files into folders
+        run: |
+          mkdir -p gradle/wrapper src/main/java/com/b2 src/main/resources/assets/b2bomber/textures
+          mv gradle-wrapper.jar gradle-wrapper.properties gradle/wrapper/
+          mv *.java src/main/java/com/b2/
+          mv fabric.mod.json src/main/resources/
+          mv puff.png src/main/resources/assets/b2bomber/textures/
+      - run: sh gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b2-jar
+          path: build/libs/*.jar
